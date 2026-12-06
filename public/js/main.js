@@ -76,3 +76,26 @@
     els.forEach((el) => io.observe(el));
   } else els.forEach((el) => el.classList.add('in'));
 })();
+
+/* Visionneuse des photos d'équipe */
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.eq-card'));
+  if (!cards.length) return;
+  var box, img, i = 0;
+  function show(n) { i = (n + cards.length) % cards.length; img.src = cards[i].getAttribute('href'); img.alt = cards[i].querySelector('img').alt; }
+  function close() { if (box) { box.remove(); box = null; document.removeEventListener('keydown', key); } }
+  function key(e) { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') show(i + 1); else if (e.key === 'ArrowLeft') show(i - 1); }
+  cards.forEach(function (c, n) {
+    c.addEventListener('click', function (e) {
+      e.preventDefault();
+      box = document.createElement('div'); box.className = 'eq-box';
+      box.innerHTML = '<img alt=""><button class="x" aria-label="Fermer">×</button><button class="pv" aria-label="Précédente">‹</button><button class="nx" aria-label="Suivante">›</button>';
+      img = box.querySelector('img');
+      box.addEventListener('click', function (ev) { if (ev.target === box || ev.target.classList.contains('x')) close(); });
+      box.querySelector('.pv').addEventListener('click', function () { show(i - 1); });
+      box.querySelector('.nx').addEventListener('click', function () { show(i + 1); });
+      document.addEventListener('keydown', key);
+      document.body.appendChild(box); show(n);
+    });
+  });
+})();
