@@ -494,3 +494,15 @@ button.chip.on { color: var(--orange); }
 .rk .pz { font-weight: 900; font-stretch: 115%; font-size: 20px; white-space: nowrap; }
 .rk.r1 .pz { color: #ffd23f; }
 .res-links { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Photos d'équipe */
+.eq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 14px; margin-top: 22px; }
+.eq-card { position: relative; display: block; overflow: hidden; background: var(--surface); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.06); }
+.eq-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+.eq-card:hover img, .eq-card:focus-visible img { transform: scale(1.04); }
+.eq-tag { position: absolute; top: 10px; left: 10px; background: #ffd23f; color: #0c0a09; font-family: var(--mono); font-weight: 700; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding: 4px 8px; }
+.eq-card:nth-child(2) .eq-tag { background: #c9ced6; }
+.eq-box { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.eq-box img { max-width: min(100%, 92vh); max-height: 92vh; width: auto; height: auto; }
+.eq-box button { position: absolute; background: rgba(255,255,255,.08); color: #fff; border: 0; font-size: 28px; width: 48px; height: 48px; cursor: pointer; }
+.eq-box .x { top: 12px; right: 12px; } .eq-box .pv { left: 12px; top: 50%; transform: translateY(-50%); } .eq-box .nx { right: 12px; top: 50%; transform: translateY(-50%); }
