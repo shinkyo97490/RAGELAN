@@ -1,0 +1,54 @@
+/* RAGE Circuit 2027 : classement, espace joueur et admin (complète style.css) */
+:root { --tekken: #f2c94c; --cod: #8bc34a; }
+.cx-head { padding: 48px 0 24px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+.cx-head h1 { font-size: clamp(44px, 7vw, 92px); }
+.cx-head .lead { max-width: 760px; color: var(--text-2); font-size: 18px; margin: 18px 0 0; }
+.cx-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 26px 0 8px; }
+.cx-step { background: var(--surface); padding: 16px 18px; border-top: 4px solid var(--line-2); }
+.cx-step.fin { border-top-color: var(--orange); }
+.cx-step b { display: block; font: 900 26px 'Archivo'; font-variation-settings: 'wdth' 80; text-transform: uppercase; color: var(--orange); line-height: 1; }
+.cx-step span { font-size: 14px; color: var(--muted); }
+.cx-how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 10px 0 6px; }
+.cx-how > div { background: var(--surface); padding: 18px 20px; }
+.cx-how h3 { font-size: 22px; color: var(--orange); margin-bottom: 8px; font-variation-settings: 'wdth' 85; line-height: 1; }
+.cx-how p { margin: 0; font-size: 15px; color: var(--text-2); }
+@media (max-width: 760px) { .cx-steps { grid-template-columns: 1fr 1fr; } .cx-how { grid-template-columns: 1fr; } }
+.cx-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.cx-table th, .cx-table td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+.cx-table th { font-family: var(--mono); font-size: 11px; color: var(--orange); letter-spacing: .1em; text-transform: uppercase; }
+.cx-table td.n, .cx-table th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.cx-table td.pts { font-weight: 900; font-size: 18px; color: var(--orange); }
+.cx-table .rk { font: 900 20px var(--mono); width: 44px; }
+.cx-table tr.top .rk { color: var(--orange); }
+.cx-table .struct { color: var(--muted); font-size: 13px; display: block; }
+.cx-wrap { overflow-x: auto; background: var(--surface); padding: 6px 16px 10px; border-top: 4px solid var(--c, var(--orange)); }
+.cx-badge { display: inline-block; margin-left: 8px; padding: 2px 7px; font: 700 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; background: rgba(247, 148, 29, .16); color: var(--orange); vertical-align: middle; }
+.cx-empty { padding: 26px 4px; color: var(--muted); }
+.cx-grid2 { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .cx-grid2 { grid-template-columns: 1fr; } }
+.cx-feed { background: var(--surface); padding: 16px 18px; }
+.cx-feed h3 { font-size: 22px; margin-bottom: 10px; }
+.cx-feed .it { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.cx-feed .it:last-child { border-bottom: 0; }
+.cx-feed .it small { display: block; color: var(--muted); font-family: var(--mono); font-size: 11px; letter-spacing: .06em; }
+.cx-up { color: var(--fc); font-weight: 700; } .cx-down { color: var(--valorant); font-weight: 700; }
+.cx-me { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 18px 0; }
+.cx-me .stat small { color: var(--muted); font-size: 13px; display: block; }
+.cx-ch { background: var(--surface); padding: 16px 18px; margin-bottom: 10px; border-left: 5px solid var(--line-2); }
+.cx-ch.act { border-left-color: var(--orange); }
+.cx-ch.win { border-left-color: var(--fc); } .cx-ch.lose { border-left-color: var(--valorant); }
+.cx-ch .top { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; justify-content: space-between; }
+.cx-ch .vs { font-weight: 900; font-size: 20px; text-transform: uppercase; font-variation-settings: 'wdth' 85; }
+.cx-ch .meta { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+.cx-ch .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.cx-ch .acts input[type=text], .cx-ch .acts select { padding: 10px; background: var(--bg); border: 1px solid var(--line-2); color: var(--text); }
+.cx-tg { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.cx-tg.off { opacity: .45; }
+.cx-tg small { color: var(--muted); }
+@media (max-width: 560px) {
+  .cx-table { font-size: 14px; }
+  .cx-table th, .cx-table td { padding: 9px 5px; }
+  .cx-table td.n { white-space: nowrap; }
+  .cx-table th:nth-child(5), .cx-table td:nth-child(5) { display: none; }
+  .cx-table .rk { width: 30px; font-size: 17px; }
+}

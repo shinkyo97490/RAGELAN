@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAGE Circuit 2027 — classement</title>
+<meta name="description" content="RAGE Circuit 2027 : le classement annuel de RushXP, alimenté par les défis en ligne et les 4 LAN de l'année à La Réunion.">
+<link rel="icon" href="assets/logos/rushxp.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261123b">
+<link rel="stylesheet" href="css/circuit.css?v=20261215">
+</head>
+<body>
+<nav class="nav"><div class="container"><a class="logo rx" href="index.html" aria-label="Accueil"><img src="assets/da/logo-rushxp.png" alt="RushXP"></a><span class="display" style="font-size:22px">RAGE Circuit 2027</span><span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><a class="btn small ghost" href="#inscription">S'inscrire</a><a class="btn small ghost" href="index.html">Accueil</a></span></div></nav>
+<main class="container" style="max-width:1260px;padding-bottom:60px">
+  <header class="cx-head">
+    <span class="kicker">Saison 2027 · 6 jeux · 4 LAN</span>
+    <h1>Un classement <span class="grad">sur toute l'année</span></h1>
+    <p class="lead">Défie les joueurs de ton niveau en ligne pour monter en ELO, viens marquer les gros points en LAN, et vise la grande finale d'octobre.</p>
+    <div class="cx-steps" id="steps"></div>
+    <div class="cx-how">
+      <div><h3>Défis en ligne</h3><p>Lance un défi à un joueur à ±150 ELO ou jusqu'à 5 places au-dessus. Victoire : 15 pts, défaite : 5 pts, +10 si tu bats un top 3. 100 pts maximum par mois.</p></div>
+      <div><h3>Étapes en LAN</h3><p>Les gros points : 500 au vainqueur, 350 au 2e, 250 aux 3e-4e, 150 jusqu'au top 8, 80 jusqu'au top 16, 40 pour chaque participant.</p></div>
+      <div><h3>Grande finale</h3><p>En octobre, points × 1,5. Le top 8 de chaque jeu ayant fait au moins 2 LAN se qualifie pour la finale.</p></div>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="cx-grid2"><div id="view"><p>Chargement…</p></div><aside class="cx-feed" id="feed"></aside></div>
+
+  <section class="panel" id="inscription" style="margin-top:40px">
+    <h2>S'inscrire au circuit</h2>
+    <p class="note" style="margin-top:-6px">Gratuit. Une inscription par jeu. Pour un jeu en équipe, c'est le capitaine qui inscrit l'équipe.</p>
+    <form id="reg" novalidate>
+      <div class="comp-pick" id="pick" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:16px"></div>
+      <div class="fields">
+        <div class="field"><label for="f-name" id="l-name">Pseudo</label><input id="f-name" maxlength="30" autocomplete="nickname"></div>
+        <div class="field"><label for="f-contact">Pseudo Discord <span class="note">(pour organiser les défis)</span></label><input id="f-contact" maxlength="60"></div>
+        <div class="field"><label for="f-email">E-mail <span class="note">(pour recevoir ton lien)</span></label><input id="f-email" type="email" maxlength="120" autocomplete="email"></div>
+        <div class="field"><label for="f-struct">Structure <span class="note">(facultatif)</span></label><input id="f-struct" maxlength="40" placeholder="MILS, Poney No Jutsu…"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="f-consent"><span>J'accepte le règlement du circuit : résultats honnêtes, captures d'écran sur demande, fair-play. Mon pseudo et ma structure apparaissent dans le classement public.</span></label>
+      <div id="reg-msg"></div>
+      <p><button class="btn" type="submit">Je m'inscris</button></p>
+    </form>
+    <details style="margin-top:10px"><summary class="note" style="cursor:pointer">J'ai perdu le lien de mon espace</summary>
+      <form id="lost" class="fields" style="margin-top:12px;align-items:end"><div class="field"><label for="l-email">E-mail utilisé à l'inscription</label><input id="l-email" type="email"></div><div><button class="btn small" type="submit">Recevoir mon lien</button></div></form>
+      <div id="lost-msg"></div>
+    </details>
+  </section>
+</main>
+<script src="js/circuit.js?v=20261215"></script>
+</body>
+</html>

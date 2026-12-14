@@ -400,6 +400,10 @@ const TOURNOI = require('./tournoi')({DATA_DIR, COMPETITIONS, loadDb, send: (...
 const MAILER = require('./mailer')(SMTP);
 const EMAILS = require('./emails')({BASE_URL, COMPETITIONS});
 
+// ---------- RAGE Circuit 2027 (défis en ligne, ELO, classement annuel) ----------
+const CIRCUIT = require('./circuit')({DATA_DIR, BASE_URL, MAILER, send: (...x) => send(...x), readBody: (...x) => readBody(...x),
+  rateLimited: (...x) => rateLimited(...x), parseImage: (v, max) => parseLogo(v, max), START: process.env.CIRCUIT_START});
+
 // Envoi en arrière-plan ; chaque envoi réussi est noté dans l'inscription (reg.mails)
 function notify(kind, id, idx) {
   if (!MAILER.enabled) return;
@@ -493,6 +497,7 @@ function csv(db) {
 async function api(req, res, url) {
   const ip = req.headers['x-forwarded-for']?.split(',')[0].trim() || req.socket.remoteAddress;
   if (await TOURNOI.publicApi(req, res, url, ip)) return;
+  if (await CIRCUIT.publicApi(req, res, url, ip)) return;
 
   if (req.method === 'GET' && url.pathname === '/api/status') return send(res, 200, status());
 
@@ -641,6 +646,7 @@ async function api(req, res, url) {
   if (url.pathname.startsWith('/api/admin/')) {
     if (!isAdmin(req)) return send(res, 401, {error: 'Mot de passe incorrect.'});
     if (await TOURNOI.adminApi(req, res, url)) return;
+    if (await CIRCUIT.adminApi(req, res, url)) return;
     if (req.method === 'GET' && url.pathname === '/api/admin/inscriptions') return send(res, 200, {inscriptions: loadDb(), status: status(), mailEnabled: MAILER.enabled});
     if (req.method === 'GET' && url.pathname === '/api/admin/diagnostic') {
       return send(res, 200, {dataDir: DATA_DIR, dataFileExists: fs.existsSync(DB_FILE), records: loadDb().length, appDir: ROOT, cwd: process.cwd(), home: os.homedir(),
